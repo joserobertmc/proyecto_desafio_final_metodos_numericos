@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Proyecto final de Métodos Numéricos: simulación de abastecimiento, precios y conflicto social en Bolivia." />
+  <title>Desafío Final | Métodos Numéricos Bolivia</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/vendor/plotly.min.js"></script>
+</head>
+<body>
+  <header class="site-header" id="inicio">
+    <nav class="navbar" aria-label="Menú principal">
+      <a class="brand" href="#inicio" aria-label="Inicio del proyecto">
+        <span class="brand-icon">∑</span>
+        <span>NumeriCrisis Bolivia</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#contexto">Contexto</a>
+        <a href="#escenario-a">Módulo 1</a>
+        <a href="#escenario-b">Módulo 2</a>
+        <a href="#escenario-c">Módulo 3</a>
+        <a href="#escenario-d">Módulo 4</a>
+        <a href="#escenario-e">Módulo 5</a>
+        <a href="#conclusiones">Conclusiones</a>
+      </div>
+    </nav>
+
+    <section class="hero grid-2">
+      <div class="hero-copy">
+        <span class="eyebrow">Proyecto Final · Métodos Numéricos</span>
+        <h1>Simulación numérica de abastecimiento, precios y conflicto social en Bolivia</h1>
+        <p>
+          Esta página web convierte un problema real —bloqueos, filas por combustible, escasez de alimentos y presión económica familiar— en cinco escenarios interactivos resueltos con métodos numéricos.
+        </p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#modulos">Explorar módulos</a>
+          <a class="btn ghost" href="#guia-uso">Cómo usar la simulación</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Collage de crisis y abastecimiento en Bolivia">
+        <img class="hero-img img-a" src="assets/bloqueos.jpeg" alt="Bloqueo de carretera con piedras y personas" />
+        <img class="hero-img img-b" src="assets/filasPorGasolina.jpeg" alt="Fila de vehículos esperando combustible" />
+        <img class="hero-img img-c" src="assets/filasPorCarne.jpeg" alt="Fila de personas esperando alimentos" />
+        <div class="floating-card">
+          <strong>Datos simulados</strong>
+          <span>Modelos académicos para analizar tendencias, no predicciones oficiales.</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="section" id="contexto">
+      <div class="section-heading">
+        <span class="eyebrow">Contexto del problema</span>
+        <h2>De la realidad social al modelo matemático</h2>
+        <p>
+          Los bloqueos de carreteras pueden interrumpir rutas de distribución, dejar cisternas varadas, reducir el ingreso de alimentos a mercados urbanos y provocar aumentos de precios. Para estudiar el fenómeno sin caer en posicionamientos políticos, el proyecto usa datos de ejemplo y parámetros modificables.
+        </p>
+      </div>
+
+      <div class="context-grid">
+        <article class="context-card">
+          <img src="assets/cisternasEnLosBloqueos.jpeg" alt="Cisternas detenidas en carretera por bloqueos" />
+          <h3>Abastecimiento crítico</h3>
+          <p>La falta de llegada regular de cisternas o camiones reduce la oferta disponible y aumenta la presión sobre estaciones de servicio, mercados y familias.</p>
+        </article>
+        <article class="context-card">
+          <img src="assets/bloqueos_cochabamba.jpeg" alt="Bloqueo con humo en una carretera" />
+          <h3>Rutas interrumpidas</h3>
+          <p>Un bloqueo no solo corta una vía; también obliga a redistribuir carga, cambiar costos de transporte y priorizar zonas de mayor demanda.</p>
+        </article>
+        <article class="context-card">
+          <img src="assets/filasPorGasolina2.jpeg" alt="Tráfico y filas por combustible en zona urbana" />
+          <h3>Impacto urbano</h3>
+          <p>La acumulación de vehículos, filas y demoras altera el consumo diario, genera compras preventivas y puede acelerar el agotamiento de reservas.</p>
+        </article>
+      </div>
+
+      <div class="notice">
+        <strong>Nota metodológica:</strong> todos los cálculos se realizan en el navegador. Los valores iniciales son supuestos académicos y pueden modificarse para probar distintos escenarios.
+      </div>
+    </section>
+
+    <section class="section alt" id="guia-uso">
+      <div class="section-heading compact">
+        <span class="eyebrow">Guía de uso</span>
+        <h2>Cómo interactuar con la página</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><span>1</span><p>Selecciona un módulo según el problema: transporte, reservas, precios, gasto familiar o umbral crítico.</p></div>
+        <div class="step"><span>2</span><p>Cambia los parámetros del formulario para simular bloqueos, aumento de demanda, inflación o menor reposición.</p></div>
+        <div class="step"><span>3</span><p>Elige el método numérico desde el selector y presiona el botón de resolución del escenario.</p></div>
+        <div class="step"><span>4</span><p>Analiza resultados, tabla de iteraciones, gráficas 2D/3D e interpretación económica/social.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="modulos">
+      <div class="section-heading">
+        <span class="eyebrow">Cinco escenarios</span>
+        <h2>Módulos interactivos del desafío final</h2>
+      </div>
+      <div class="module-grid">
+        <a class="module-card" href="#escenario-a"><span>A</span><h3>Módulo 1</h3><p>Sistemas lineales para abastecimiento y transporte.</p></a>
+        <a class="module-card" href="#escenario-b"><span>B</span><h3>Módulo 2</h3><p>EDO para vaciado crítico de reservas de carburantes.</p></a>
+        <a class="module-card" href="#escenario-c"><span>C</span><h3>Módulo 3</h3><p>Interpolación de precios de alimentos con datos dispersos.</p></a>
+        <a class="module-card" href="#escenario-d"><span>D</span><h3>Módulo 4</h3><p>Integración numérica del gasto familiar acumulado.</p></a>
+        <a class="module-card" href="#escenario-e"><span>E</span><h3>Módulo 5</h3><p>Raíces de ecuaciones para umbrales críticos.</p></a>
+      </div>
+    </section>
+
+    <section class="scenario section alt" id="escenario-a">
+      <div class="scenario-top">
+        <div>
+          <span class="eyebrow">Escenario A · Módulo 1</span>
+          <h2>Optimización del abastecimiento y red de transporte</h2>
+          <p>
+            El objetivo es estimar cuánto abastecimiento debe llegar a tres zonas urbanas cuando las rutas tienen diferentes niveles de apertura. El sistema lineal representa una red simplificada: cada zona necesita una demanda mínima, pero comparte caminos y costos con las demás zonas. Cuando una ruta se bloquea parcialmente, la matriz cambia y la solución se vuelve más sensible.
+          </p>
+        </div>
+        <img src="assets/bloqueos.jpeg" alt="Carretera bloqueada con piedras" />
+      </div>
+
+      <div class="tool-panel">
+        <div class="form-card">
+          <h3>Selector de resolución</h3>
+          <label>Método numérico
+            <select id="a-method">
+              <option value="jacobi">Jacobi</option>
+              <option value="gaussSeidel">Gauss-Seidel</option>
+              <option value="sor">SOR</option>
+              <option value="lu">LU</option>
+              <option value="cg">Gradiente Conjugado</option>
+            </select>
+          </label>
+          <div class="input-grid three">
+            <label>Demanda Norte<input id="a-demand-n" type="number" value="220" step="1" /></label>
+            <label>Demanda Centro<input id="a-demand-c" type="number" value="260" step="1" /></label>
+            <label>Demanda Sur<input id="a-demand-s" type="number" value="190" step="1" /></label>
+            <label>Apertura ruta Norte<input id="a-open-n" type="number" value="0.85" min="0.45" max="1.2" step="0.05" /></label>
+            <label>Apertura ruta Centro<input id="a-open-c" type="number" value="0.70" min="0.45" max="1.2" step="0.05" /></label>
+            <label>Apertura ruta Sur<input id="a-open-s" type="number" value="0.92" min="0.45" max="1.2" step="0.05" /></label>
+            <label>Tolerancia<input id="a-tol" type="number" value="0.0001" step="0.0001" /></label>
+            <label>Iteraciones máx.<input id="a-maxiter" type="number" value="80" step="1" /></label>
+            <label>ω para SOR<input id="a-omega" type="number" value="1.15" min="0.1" max="1.95" step="0.05" /></label>
+          </div>
+          <button class="btn primary full" id="runA">Resolver Escenario A</button>
+        </div>
+        <div class="explain-card">
+          <h3>Modelo matemático</h3>
+          <p>Se resuelve un sistema <strong>A·x = b</strong>, donde <strong>x</strong> es el vector de abastecimiento estimado para Norte, Centro y Sur. La matriz <strong>A</strong> combina apertura de rutas y acoplamientos por desvíos.</p>
+          <p>Si una ruta baja su apertura, la diagonal del sistema pierde fuerza y se incrementa la presión logística para cumplir la misma demanda.</p>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card"><span>Zona más afectada</span><strong id="a-most-affected">—</strong></div>
+        <div class="result-card"><span>Error final</span><strong id="a-error">—</strong></div>
+        <div class="result-card"><span>Iteraciones</span><strong id="a-iterations">—</strong></div>
+        <div class="result-card"><span>Estabilidad</span><strong id="a-stability">—</strong></div>
+      </div>
+
+      <div class="visual-grid">
+        <div class="chart-card"><h3>Distribución estimada por zona</h3><div id="plotA"></div></div>
+        <div class="chart-card"><h3>Superficie 3D de sensibilidad</h3><div id="plotA3D"></div></div>
+      </div>
+      <div class="table-card"><h3>Tabla de resultados e iteraciones</h3><div id="tableA"></div></div>
+      <div class="interpretation" id="interpA"></div>
+    </section>
+
+    <section class="scenario section" id="escenario-b">
+      <div class="scenario-top reverse">
+        <div>
+          <span class="eyebrow">Escenario B · Módulo 2</span>
+          <h2>Vaciado crítico de reservas en plantas de carburantes</h2>
+          <p>
+            Este módulo modela la reserva disponible de carburante cuando la entrada diaria no alcanza para cubrir el consumo. El crecimiento de la demanda puede interpretarse como compras preventivas, filas prolongadas o mayor consumo por rutas alternativas.
+          </p>
+        </div>
+        <img src="assets/cisternasEnLosBloqueos.jpeg" alt="Cisternas detenidas por rutas bloqueadas" />
+      </div>
+
+      <div class="tool-panel">
+        <div class="form-card">
+          <h3>Selector de resolución</h3>
+          <label>Método para la EDO
+            <select id="b-method">
+              <option value="euler">Euler</option>
+              <option value="heun">Heun</option>
+              <option value="rk4" selected>Runge-Kutta 4</option>
+            </select>
+          </label>
+          <div class="input-grid three">
+            <label>Reserva inicial<input id="b-r0" type="number" value="950" step="10" /></label>
+            <label>Entrada diaria<input id="b-inflow" type="number" value="38" step="1" /></label>
+            <label>Consumo base<input id="b-consumption" type="number" value="72" step="1" /></label>
+            <label>Aumento demanda %/día<input id="b-growth" type="number" value="3.5" step="0.1" /></label>
+            <label>Días a simular<input id="b-days" type="number" value="30" step="1" /></label>
+            <label>Nivel crítico<input id="b-critical" type="number" value="220" step="10" /></label>
+          </div>
+          <button class="btn primary full" id="runB">Resolver Escenario B</button>
+        </div>
+        <div class="explain-card">
+          <h3>Modelo matemático</h3>
+          <p>La ecuación diferencial es <strong>R'(t)=entrada−consumo(t)</strong>. El consumo se calcula como <strong>C(t)=C₀(1+g·t)</strong>, donde <strong>g</strong> es el aumento diario de demanda.</p>
+          <p>Euler aproxima con pendiente inicial, Heun corrige con predictor-corrector y RK4 usa cuatro pendientes para mayor estabilidad.</p>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card"><span>Día crítico</span><strong id="b-critical-day">—</strong></div>
+        <div class="result-card"><span>Reserva final</span><strong id="b-final">—</strong></div>
+        <div class="result-card"><span>Método usado</span><strong id="b-method-used">—</strong></div>
+        <div class="result-card"><span>Riesgo</span><strong id="b-risk">—</strong></div>
+      </div>
+      <div class="visual-grid">
+        <div class="chart-card"><h3>Evolución de la reserva</h3><div id="plotB"></div></div>
+        <div class="chart-card"><h3>Superficie 3D: reserva vs demanda</h3><div id="plotB3D"></div></div>
+      </div>
+      <div class="table-card"><h3>Tabla de aproximación por día</h3><div id="tableB"></div></div>
+      <div class="interpretation" id="interpB"></div>
+    </section>
+
+    <section class="scenario section alt" id="escenario-c">
+      <div class="scenario-top">
+        <div>
+          <span class="eyebrow">Escenario C · Módulo 3</span>
+          <h2>Desabastecimiento de alimentos y curva continua de precios</h2>
+          <p>
+            Cuando hay datos dispersos de precios, la interpolación permite reconstruir una curva aproximada para estimar valores faltantes. Aquí se analiza el precio de un alimento básico durante un mes, aunque el formulario permite reemplazar los datos por otro producto.
+          </p>
+        </div>
+        <img src="assets/filasPorCarne.jpeg" alt="Personas haciendo fila para comprar alimentos" />
+      </div>
+
+      <div class="tool-panel">
+        <div class="form-card">
+          <h3>Selector de resolución</h3>
+          <label>Método de interpolación
+            <select id="c-method">
+              <option value="lagrange">Lagrange</option>
+              <option value="newton">Newton</option>
+              <option value="spline" selected>Splines cúbicos</option>
+            </select>
+          </label>
+          <label>Datos día, precio Bs. separados por líneas
+            <textarea id="c-data" rows="7">1,8
+5,10
+10,13
+15,16
+20,19
+30,22
+            </textarea>
+          </label>
+          <div class="input-grid two">
+            <label>Día a estimar<input id="c-query" type="number" value="12" step="0.5" /></label>
+            <label>Producto<input id="c-product" type="text" value="Papa" /></label>
+          </div>
+          <button class="btn primary full" id="runC">Resolver Escenario C</button>
+        </div>
+        <div class="explain-card">
+          <h3>Modelo matemático</h3>
+          <p>Lagrange y Newton construyen un polinomio que pasa por todos los puntos. El spline cúbico une los puntos con tramos suaves y evita oscilaciones exageradas cuando los datos están dispersos.</p>
+          <p>La confiabilidad mejora cuando los puntos están cerca entre sí y representan mediciones reales del mercado.</p>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card"><span>Precio estimado</span><strong id="c-price">—</strong></div>
+        <div class="result-card"><span>Incremento total</span><strong id="c-increase">—</strong></div>
+        <div class="result-card"><span>Método usado</span><strong id="c-method-used">—</strong></div>
+        <div class="result-card"><span>Confiabilidad</span><strong id="c-reliability">—</strong></div>
+      </div>
+      <div class="visual-grid">
+        <div class="chart-card"><h3>Curva interpolada de precios</h3><div id="plotC"></div></div>
+        <div class="chart-card"><h3>Superficie 3D de precios por producto</h3><div id="plotC3D"></div></div>
+      </div>
+      <div class="table-card"><h3>Datos originales y estimaciones</h3><div id="tableC"></div></div>
+      <div class="interpretation" id="interpC"></div>
+    </section>
+
+    <section class="scenario section" id="escenario-d">
+      <div class="scenario-top reverse">
+        <div>
+          <span class="eyebrow">Escenario D · Módulo 4</span>
+          <h2>Costo acumulado y pérdida del poder adquisitivo familiar</h2>
+          <p>
+            El gasto mensual puede verse como el área bajo la curva de precios. Si el precio sube durante el mes, la familia paga más que en un escenario estable. La integración numérica permite estimar ese costo acumulado aun cuando solo se conocen algunos datos.
+          </p>
+        </div>
+        <img src="assets/filasPorCarne.jpeg" alt="Fila de personas comprando productos básicos" />
+      </div>
+
+      <div class="tool-panel">
+        <div class="form-card">
+          <h3>Selector de resolución</h3>
+          <label>Método de integración
+            <select id="d-method">
+              <option value="trapecio">Regla del trapecio</option>
+              <option value="simpson13" selected>Simpson 1/3</option>
+              <option value="simpson38">Simpson 3/8</option>
+            </select>
+          </label>
+          <label>Curva de precios día, precio Bs.
+            <textarea id="d-data" rows="7">1,8
+5,10
+10,13
+15,16
+20,19
+30,22
+            </textarea>
+          </label>
+          <div class="input-grid three">
+            <label>Cantidad diaria<input id="d-qty" type="number" value="2.5" step="0.1" /></label>
+            <label>Precio base<input id="d-base" type="number" value="8" step="0.5" /></label>
+            <label>Ingreso mensual<input id="d-income" type="number" value="2500" step="50" /></label>
+          </div>
+          <button class="btn primary full" id="runD">Resolver Escenario D</button>
+        </div>
+        <div class="explain-card">
+          <h3>Modelo matemático</h3>
+          <p>Se calcula <strong>∫ precio(t)·cantidad dt</strong>. La regla del trapecio aproxima el área con trapecios, Simpson 1/3 usa parábolas y Simpson 3/8 usa polinomios cúbicos en grupos de tres intervalos.</p>
+          <p>Para comparar métodos de manera limpia, la curva se re-muestrea diariamente mediante spline cúbico.</p>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card"><span>Gasto mensual</span><strong id="d-cost">—</strong></div>
+        <div class="result-card"><span>Gasto sin subida</span><strong id="d-baseline">—</strong></div>
+        <div class="result-card"><span>Pérdida poder adquisitivo</span><strong id="d-loss">—</strong></div>
+        <div class="result-card"><span>% del ingreso</span><strong id="d-income-share">—</strong></div>
+      </div>
+      <div class="visual-grid">
+        <div class="chart-card"><h3>Área bajo la curva de costo diario</h3><div id="plotD"></div></div>
+        <div class="chart-card"><h3>Superficie 3D: gasto por cantidad</h3><div id="plotD3D"></div></div>
+      </div>
+      <div class="table-card"><h3>Comparación de métodos</h3><div id="tableD"></div></div>
+      <div class="interpretation" id="interpD"></div>
+    </section>
+
+    <section class="scenario section alt" id="escenario-e">
+      <div class="scenario-top">
+        <div>
+          <span class="eyebrow">Escenario E · Módulo 5</span>
+          <h2>Umbrales críticos de abastecimiento</h2>
+          <p>
+            En una crisis, muchas preguntas se transforman en raíces: ¿en qué día el gasto supera cierto ingreso?, ¿qué tasa de reposición equilibra el consumo?, ¿qué nivel de descontento cruza el umbral de masificación? Este módulo compara métodos de búsqueda de raíces.
+          </p>
+        </div>
+        <img src="assets/filasPorGasolina2.jpeg" alt="Fila de vehículos por gasolina" />
+      </div>
+
+      <div class="tool-panel">
+        <div class="form-card">
+          <h3>Selector de resolución</h3>
+          <label>Problema no lineal
+            <select id="e-problem">
+              <option value="costo">Día donde el gasto supera el ingreso</option>
+              <option value="reposicion">Tasa de reposición crítica</option>
+              <option value="opinion">Umbral de opinión/descontento</option>
+            </select>
+          </label>
+          <label>Método de raíz
+            <select id="e-method">
+              <option value="biseccion">Bisección</option>
+              <option value="newton" selected>Newton-Raphson</option>
+              <option value="secante">Secante</option>
+            </select>
+          </label>
+          <div class="input-grid three">
+            <label>Intervalo a<input id="e-a" type="number" value="1" step="0.1" /></label>
+            <label>Intervalo b<input id="e-b" type="number" value="30" step="0.1" /></label>
+            <label>x₀<input id="e-x0" type="number" value="15" step="0.1" /></label>
+            <label>x₁ secante<input id="e-x1" type="number" value="20" step="0.1" /></label>
+            <label>Tolerancia<input id="e-tol" type="number" value="0.0001" step="0.0001" /></label>
+            <label>Iteraciones máx.<input id="e-maxiter" type="number" value="50" step="1" /></label>
+          </div>
+          <button class="btn primary full" id="runE">Resolver Escenario E</button>
+        </div>
+        <div class="explain-card">
+          <h3>Modelo matemático</h3>
+          <p>Bisección necesita un intervalo con cambio de signo y es muy robusta. Newton-Raphson usa derivada y converge rápido si el punto inicial es bueno. Secante evita derivadas, pero depende de dos puntos iniciales.</p>
+          <p>El gráfico marca la raíz encontrada y la tabla permite comparar velocidad de convergencia.</p>
+        </div>
+      </div>
+
+      <div class="results-grid">
+        <div class="result-card"><span>Raíz aproximada</span><strong id="e-root">—</strong></div>
+        <div class="result-card"><span>f(raíz)</span><strong id="e-froot">—</strong></div>
+        <div class="result-card"><span>Iteraciones</span><strong id="e-iterations">—</strong></div>
+        <div class="result-card"><span>Orden estimado</span><strong id="e-order">—</strong></div>
+      </div>
+      <div class="visual-grid">
+        <div class="chart-card"><h3>Función con raíz señalada</h3><div id="plotE"></div></div>
+        <div class="chart-card"><h3>Superficie 3D de sensibilidad del umbral</h3><div id="plotE3D"></div></div>
+      </div>
+      <div class="table-card"><h3>Tabla de iteraciones</h3><div id="tableE"></div></div>
+      <div class="interpretation" id="interpE"></div>
+    </section>
+
+    <section class="section" id="conclusiones">
+      <div class="section-heading">
+        <span class="eyebrow">Conclusiones</span>
+        <h2>Qué demuestra el proyecto</h2>
+        <p>
+          Los métodos numéricos permiten convertir un conflicto complejo en preguntas calculables: distribución óptima, tiempo hasta nivel crítico, precios faltantes, costo acumulado y umbrales de estabilidad. El proyecto no reemplaza datos oficiales ni trabajo de campo, pero sí ayuda a visualizar escenarios y tomar decisiones con mayor claridad.
+        </p>
+      </div>
+      <div class="conclusion-grid">
+        <div><h3>Método más útil para planificación</h3><p>Los sistemas lineales ayudan a redistribuir abastecimiento cuando una ruta queda restringida.</p></div>
+        <div><h3>Método más útil para alerta temprana</h3><p>Las EDO permiten estimar cuántos días faltan para que una reserva llegue a niveles críticos.</p></div>
+        <div><h3>Método más útil para economía familiar</h3><p>La interpolación e integración convierten precios dispersos en gasto acumulado mensual.</p></div>
+        <div><h3>Limitaciones</h3><p>Los datos son simulados, las variables sociales son simplificadas y la realidad requiere información actualizada.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <strong>NumeriCrisis Bolivia</strong>
+      <p>Proyecto académico de Métodos Numéricos · HTML, CSS, JavaScript y Plotly.</p>
+      <p>Realizado por: Jose Roberto Mamani Canaviri</p>
+    </div>
+    <div class="footer-links">
+      <a href="#inicio">Inicio</a>
+      <!-- <a href="README.md">README</a> -->
+    </div>
+  </footer>
+
+  <script src="js/numerics.js"></script>
+  <script src="js/scenarios.js"></script>
+</body>
+</html>
